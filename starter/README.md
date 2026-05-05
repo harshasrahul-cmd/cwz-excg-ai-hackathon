@@ -19,7 +19,7 @@ A ready-to-run Python starter for building **agentic AI solutions** for the Eart
 ### 1. Clone and Install
 
 ```bash
-git clone https://github.com/yourusername/cwz-excg-ai-hackathon.git
+git clone https://github.com/earthxcg/cwz-excg-ai-hackathon.git
 cd starter
 ```
 
