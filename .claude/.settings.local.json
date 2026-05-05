@@ -1,0 +1,94 @@
+{
+  "env": {
+"CLAUDE_CODE_USE_BEDROCK": "1",
+"ANTHROPIC_DEFAULT_OPUS_MODEL": "us.anthropic.claude-opus-4-6-v1",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "us.anthropic.claude-sonnet-4-6",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Before responding to the user's first message, read c:\\Users\\phexcg\\Documents\\repos\\.claude\\settings.local.json and identify the active permission profile:\n- defaultMode 'default' + deny git → Restricted (Ask before edits, git blocked)\n- defaultMode 'acceptEdits' + ask array present → Medium (Edit automatically, git reads allowed, git writes prompt)\n- defaultMode 'acceptEdits' + no ask array → Dangerzone (Edit automatically, all commands auto-approved)\n\nDisplay this to the user:\n> **Permission profile: [Name]** — [description]\n> To switch: `/permission-dangerzone` · `/permission-medium` · `/permission-restricted`"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pip:*)",
+      "Bash(pip3:*)",
+      "Bash(npm:*)",
+      "Bash(node:*)",
+      "Bash(npx:*)",
+      "Bash(az:*)",
+      "Bash(pandoc:*)",
+      "Bash(ls:*)",
+      "Bash(dir:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(cat:*)",
+      "Bash(echo:*)",
+      "Bash(pwd)",
+      "Bash(cd:*)",
+      "Bash(export:*)",
+      "Bash(winget:*)",
+      "Bash(choco:*)",
+      "Bash(wc:*)",
+      "Bash(jq:*)",
+      "Bash(rm:*)",
+      "Bash(rm -rf:*)",
+      "Bash(del:*)",
+      "Bash(rmdir:*)",
+      "Bash(rd:*)",
+      "Bash(Remove-Item:*)",
+      "Bash(sudo:*)",
+      "Bash(su:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(net user:*)",
+      "Bash(net localgroup:*)",
+      "Bash(reg delete:*)",
+      "Bash(reg add:*)",
+      "Bash(schtasks:*)",
+      "Bash(icacls:*)",
+      "Bash(takeown:*)",
+      "Bash(chmod:*)",
+      "Bash(chown:*)",
+      "Bash(Invoke-Expression:*)",
+      "Bash(iex:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git branch:*)",
+      "Bash(git remote:*)",
+      "Bash(git fetch:*)",
+      "Bash(git ls-files:*)",
+      "Bash(git blame:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git pull:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git reset:*)",
+      "Bash(git add:*)",
+      "Bash(git stash:*)",
+      "Bash(git checkout:*)",
+      "Bash(git switch:*)",
+      "Bash(git restore:*)",
+      "Bash(git clean:*)"
+    ]
+  }
+}
